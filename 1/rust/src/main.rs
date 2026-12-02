@@ -3,7 +3,6 @@ fn main() {
     input! {
         mut ids: [i32],
     }
-    eprintln!("len={} first5={:?}", ids.len(), &ids[..5.min(ids.len())]);
     let mut most_common = 0; 
     let mut most_common_count = 0;
     let mut running = 0;
