@@ -27,12 +27,13 @@ char toStr(int c) {
         default: return ' ';
     }
 }
-bool isPossible(vector<int> buff, vector<int> vstup) {
+bool isPossible(vector<int>& buff, const vector<int>& vstup) {
     for (int i = 0; i < buff.size(); i++) {
         for (int j = 0; j < vstup.size(); j++) {
             if (i == j%buff.size()) {
-                if (buff[i] == 0) {
-                    bool possible = false;
+                if (buff[i] == 0 && vstup[j] != 0) {
+                    buff[i] = vstup[j]; 
+                } else if (buff[i] == 0) {
                     for (int k = 1; k < 7; k++) {
                         buff[i] = k;
                         if (isPossible(buff, vstup)) {
@@ -51,34 +52,29 @@ bool isPossible(vector<int> buff, vector<int> vstup) {
     }
     return true;
 }
-int main(){
+int main() {
     string c;
-    vector<vector<char>> input = {};
-    vector<vector<int>> input_int = {};
+    vector<char> input = {};
+    vector<int> vstup = {};
 
-    while(cin >> c) {
-        vector<int> buff_int = {};
-        vector<char> buff = {};
+    while (cin >> c) {
         for (int a = 0; a < c.size(); a++) {
-            buff.push_back(c[a]);
-            buff_int.push_back(toInt(c[a]));
-        }
-        input.push_back(buff);
-        input_int.push_back(buff_int);
-    }
-    for (int i = 0; i < input_int.size(); i++) {
-        vector<int> vstup = input_int[i];
-        vector<int> buff = {};
-        for (int j = 0; j < vstup.size(); j++) {
-            buff.push_back(vstup[j]);
-            if (isPossible(buff, vstup)) {
-                vector<char> buff_txt = {};
-                for (int e = 0; e < buff.size(); e++) {
-                    cout << toStr(buff[e]);
-                }
-                cout<<endl;
-            }
+            input.push_back(c[a]);
+            vstup.push_back(toInt(c[a]));
         }
     }
 
+    int num = 0;
+    vector<int> buff = {};
+    
+    for (int j = 0; j < vstup.size(); j++) {
+        buff.push_back(vstup[j]);
+        if (isPossible(buff, vstup)) {
+            num = buff.size();
+            break;
+        }
+    }
+    
+    cout << num << endl;
+    return 0;
 }
