@@ -46,21 +46,31 @@ char toStr(int c) {
 bool isPossible(vector<int> &buff, const vector<int> &vstup, int start = 0) {
   for (int j = start; j < vstup.size(); j++) {
     int i = j % buff.size();
+    // cout << "buffer";
+    for (int j = 0; j < buff.size(); j++) {
+      // cout << buff[j];
+    }
+    // cout << endl << "vstup";
+    for (int j = 0; j < vstup.size(); j++) {
+      // cout << vstup[j];
+    }
     if (buff[i] == 0 && vstup[j] != 0) {
+      // cout << endl << "Zmena buff" << endl << buff[i] << vstup[j] << endl;
+
       buff[i] = vstup[j];
-    } else if (buff[i] == 0) {
-      for (int k = 1; k < 7; k++) {
-        buff[i] = k;
-        if (isPossible(buff, vstup, j + 1)) {
-          return true;
-        }
-      }
-      buff[i] = 0;
+    } // else if (buff[i] == 0 && vstup[j] == 0) {
+      // for (int k = 1; k < 7; k++) {
+      // buff[i] = k;
+      // if (isPossible(buff, vstup, j + 1)) {
+      // return true;
+      // }
+      //}
+      // buff[i] = 0;
+    //}
+    else if (vstup[j] != 0 && buff[i] != vstup[j]) {
+      // cout << endl << "Nejde" << endl << buff[i] << vstup[j] << endl;
+
       return false;
-    } else {
-      if (vstup[j] != 0 && buff[i] != vstup[j]) {
-        return false;
-      }
     }
   }
   return true;
@@ -81,7 +91,7 @@ int main() {
   vector<int> buff = {};
 
   for (int j = 0; j < vstup.size(); j++) {
-    buff.push_back(vstup[j]);
+    std::vector<int> buff(vstup.begin(), vstup.begin() + j + 1);
     if (isPossible(buff, vstup)) {
       num = buff.size();
       break;
